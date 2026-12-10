@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gamified To-Do List{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🧶 Gamified To-Do List</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Tasks</a>
+    <a href="{{ url_for('shop') }}">Reward shop</a>
+    <a href="{{ url_for('inventory') }}">Rewards &amp; chests{% if stats.chests %} ({{ stats.chests }} {{ E.chest }}){% endif %}</a>
+    <a href="{{ url_for('badges') }}">Badges</a>
+  </nav>
+</header>
+
+<section class="stats" aria-label="Stats">
+  <div>
+    <strong>{{ E.level }} Level {{ stats.level }}: {{ stats.emoji }} {{ stats.name }}</strong>
+    {% if stats.max_level %}
+      <div class="small">Max level reached! {{ stats.lifetime }} lifetime points</div>
+    {% else %}
+      <div class="meter" role="progressbar" aria-valuenow="{{ stats.level_pct }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ stats.level_pct }}%"></span></div>
+      <div class="small">{{ stats.lifetime }}/{{ stats.next_points }} lifetime points to Level {{ stats.level + 1 }}</div>
+    {% endif %}
+  </div>
+  <div>
+    <strong>{{ E.points }} Vault: {{ stats.vault }}</strong>
+    <div class="small">points to spend</div>
+  </div>
+  <div>
+    <strong>{{ E.streak }} Streak: {{ stats.streak_weeks }} week{{ '' if stats.streak_weeks == 1 else 's' }}</strong>
+    <div class="small">{% if stats.streak_pct %}+{{ stats.streak_pct }}% task bonus · {% endif %}{{ stats.active_days }} active day{{ '' if stats.active_days == 1 else 's' }} this week (need 4; 5th = +25)</div>
+  </div>
+  <div>
+    {% if stats.quest_target %}
+      <strong>{{ E.quest }} Quest: {{ stats.quest_progress }}/{{ stats.quest_target }}{% if stats.quest_awarded %} ✅{% endif %}</strong>
+      <div class="small">tasks due this week</div>
+    {% else %}
+      <strong>{{ E.quest }} Quest</strong>
+      <div class="small">needs 3+ tasks due this week</div>
+    {% endif %}
+  </div>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+  <section class="messages" aria-live="polite">
+    {% for m in messages %}<pre>{{ m }}</pre>{% endfor %}
+  </section>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

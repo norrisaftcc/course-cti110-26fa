@@ -1,0 +1,33 @@
+{
+  "vault": 20,
+  "lifetime": 20,
+  "level": 1,
+  "streak_weeks": 0,
+  "week_start": "2026-12-06",
+  "fifth_paid": false,
+  "quest_target": 0,
+  "quest_awarded": false,
+  "chests": [],
+  "pity": 0,
+  "inventory": [],
+  "claimed": [],
+  "yarn_spent": 0.0,
+  "badges": {},
+  "stats": {
+    "crits": 0,
+    "chests_opened": 0,
+    "fifth_ever": false
+  },
+  "comeback_pending": false,
+  "done_log": [
+    {
+      "id": 1,
+      "date": "2026-12-10",
+      "due": "2026-12-10",
+      "size": "medium",
+      "on_time": true,
+      "hour": 18
+    }
+  ],
+  "next_id": 2
+}

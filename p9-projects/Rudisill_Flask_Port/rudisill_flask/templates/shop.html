@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reward shop{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>🛍️ Reward shop</h2>
+  <p>{{ E.points }} Vault: {{ game.vault }} points · Level {{ game.level }}</p>
+  {% for t in tiers %}
+    <h3>{{ t.tier.emoji }} {{ t.tier.name }} – {{ t.tier.cost }} points
+      {% if t.locked %}<span class="tag">{{ E.lock }} unlocks at Level {{ t.tier.min_level }}</span>{% endif %}</h3>
+    <table>
+      {% for item in t['items'] %}
+      <tr>
+        <td class="title">{{ item.number }}. {{ item.name }}</td>
+        <td class="actions">
+          <form method="post" action="{{ url_for('buy') }}">
+            <input type="hidden" name="number" value="{{ item.number }}">
+            <button {% if t.locked or not t.afford %}class="secondary"{% endif %}>Buy</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endfor %}
+</section>
+{% endblock %}

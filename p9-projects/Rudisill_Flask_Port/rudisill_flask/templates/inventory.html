@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Rewards and chests{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>{{ E.chest }} Mystery chests</h2>
+  {% if not chests %}
+    <p>No chests to open. Defeat a Boss task or finish a weekly quest!</p>
+  {% else %}
+    <table>
+      {% for c in chests %}
+      <tr>
+        <td class="title">{{ E.chest }} {{ c.label }}</td>
+        <td class="actions">
+          <form method="post" action="{{ url_for('open_chest') }}">
+            <input type="hidden" name="number" value="{{ c.number }}">
+            <button>Open</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>🧺 Your rewards</h2>
+  {% if not items %}
+    <p>Your inventory is empty. Buy rewards in the shop or win them in chests!</p>
+  {% else %}
+    <table>
+      {% for r in items %}
+      <tr>
+        <td class="title">{{ r.tier.emoji }} {{ r.item.name }} <span class="small">(from the {{ r.item.source }})</span></td>
+        <td class="actions">
+          <form method="post" action="{{ url_for('use') }}">
+            <input type="hidden" name="number" value="{{ r.number }}">
+            {% if r.yarn %}
+              <label class="small">Spent $ <input name="spent" size="6" inputmode="decimal" placeholder="12.50"></label>
+              <span class="small">(${{ '%.2f' % yarn_left }} left this week)</span>
+            {% endif %}
+            <button>Use</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</section>
+{% endblock %}

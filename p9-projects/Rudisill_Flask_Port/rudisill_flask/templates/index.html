@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Add a task</h2>
+  <form method="post" action="{{ url_for('add') }}" class="add-form">
+    <label>Task name <input name="title" maxlength="200"></label>
+    <label>Size
+      <select name="size">
+        {% for key in SIZE_KEYS %}{% set s = SIZES[key] %}
+        <option value="{{ key }}" {% if key == 'medium' %}selected{% endif %}>{{ s.emoji }} {{ s.label }} · {{ s.points }} pts · {{ s.effort }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Due date <input name="due" type="date"></label>
+    <label class="check"><input type="checkbox" name="boss_confirm" value="y"> Yes, a Boss task is weeks of work or a big milestone</label>
+    <button>Add task</button>
+  </form>
+  <form method="post" action="{{ url_for('add') }}" class="quick-form">
+    <label>Quick add <input name="quick" placeholder="Email Sam, small, 12/01/2026"></label>
+    <input type="hidden" name="boss_confirm" value="">
+    <button>Add</button>
+  </form>
+  <p class="small">Quick add takes one line: name, size, date. Size is 1–4 or the size name (small, medium, large, boss). A Boss task needs the full form so you can confirm it.</p>
+</section>
+
+<section class="card">
+  <h2>📋 Your tasks</h2>
+  {% if not weeks %}
+    <p>No tasks yet. Add one above!</p>
+  {% endif %}
+  {% for week in weeks %}
+    <h3>📆 {{ week.label }}{% if week.tag %} <span class="tag">{{ week.tag }}</span>{% endif %}</h3>
+    <table>
+      {% for row in week.rows %}{% set t = row.task %}
+      <tr class="{{ 'done' if t.done else '' }}">
+        <td class="icon">{{ row.icon }}</td>
+        <td>{{ row.size.emoji }} {{ row.size.label }}</td>
+        <td class="title">{{ t.title }}</td>
+        <td>due {{ row.due_text }}</td>
+        <td>{% if t.done %}+{{ t.points_earned }} pts{% endif %}</td>
+        <td class="actions">
+          {% if t.done %}
+            <form method="post" action="{{ url_for('uncheck', task_id=t.id) }}"><button class="secondary">Uncheck</button></form>
+          {% else %}
+            <form method="post" action="{{ url_for('check', task_id=t.id) }}"><button>Check off</button></form>
+          {% endif %}
+          <form method="post" action="{{ url_for('remove', task_id=t.id) }}" onsubmit="return confirm('Remove this task? Removing never earns points.');"><button class="secondary">Remove</button></form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endfor %}
+  {% if total %}<p>{{ E.done }} {{ done }} of {{ total }} tasks complete</p>{% endif %}
+  <p class="small">Key: ⬜ to-do · ✅ done · ⚠️ overdue · 📅 due today</p>
+</section>
+{% endblock %}

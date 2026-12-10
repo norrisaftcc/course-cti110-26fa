@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Badges{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>🏅 Badges</h2>
+  <table>
+    {% for b in badges %}
+    <tr>
+      {% if b.earned %}
+        <td class="icon">{{ b.emoji }}</td><td><strong>{{ b.name }}</strong></td>
+        <td>{{ b.desc }}</td><td class="small">earned {{ b.earned }}</td>
+      {% else %}
+        <td class="icon">❓</td><td>???</td><td>{{ b.desc }}</td><td></td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% if claimed %}
+<section class="card">
+  <h2>🧾 Recently used rewards</h2>
+  <ul>
+    {% for item in claimed %}
+    <li>{{ item.date }}: {{ item.name }}{% if item.spent %} (${{ '%.2f' % item.spent }} on yarn){% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
